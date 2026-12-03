@@ -68,18 +68,5 @@ export function showCompleteness(sheets, draw) {
 
   summary.textContent = `${participants} participants over ${days} days (${start} to ${end}). There are ${possible} possible readings for each measurement.`;
 
-  draw('coverage-overall', 'bar', 'Available readings (%)', [{
-    label: 'Available records',
-    data: [
-      { date: 'Steps', value: percent(steps, possible) },
-      { date: 'Screen time', value: percent(minutes, possible) },
-    ],
-  }]);
-
-  draw('coverage-daily', 'line', 'Participants reporting (%)', [
-    { label: 'Steps', data: daily.map(day => ({ date: day.date, value: percent(day.steps, participants) })) },
-    { label: 'Screen time', data: daily.map(day => ({ date: day.date, value: percent(day.minutes, participants) })) },
-  ]);
-
   document.getElementById('coverage-finding').textContent = `Steps have ${steps} of ${possible} readings (${percent(steps, possible).toFixed(1)}%). Screen time has ${minutes} of ${possible} readings (${percent(minutes, possible).toFixed(1)}%). Paired readings (same participant and date): ${paired}.`;
 }
