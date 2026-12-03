@@ -58,15 +58,15 @@ function draw(id, type, unit, datasets) {
       scales: {
         x: {
           grid: { color: 'rgba(190, 215, 198, 0.08)' },
-          ticks: { color: '#b7c5bb', maxRotation: 35, minRotation: 0, autoSkip: true,
-            font: { size: 11 },
+          ticks: { color: '#b7c5bb', maxRotation: 65, minRotation: 45, autoSkip: false,
+            font: { size: 9 },
             callback(value) {
               const label = this.getLabelForValue(value);
               if (!/^\d{4}-\d{2}-\d{2}$/.test(label)) return label;
               const weekday = new Intl.DateTimeFormat('et-EE', {
                 weekday: 'short', timeZone: 'UTC',
               }).format(new Date(`${label}T00:00:00Z`));
-              return `${label.slice(5)} (${weekday})`;
+              return `${label.slice(5)} ${weekday}`;
             },
           },
         },
