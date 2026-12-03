@@ -30,7 +30,7 @@ function draw(id, type, unit, datasets) {
     type,
     data: { datasets },
     options: {
-      maintainAspectRatio: true,
+      maintainAspectRatio: false,
       parsing: { xAxisKey: 'date', yAxisKey: 'value' },
       interaction: { mode: 'index', intersect: false },
       plugins: {
@@ -187,10 +187,23 @@ async function drawCharts() {
   }
 
   draw('total', 'bar', 'Steps', [{ label: 'Class total', data: totals }]);
+
+  const minutesByDate = new Map();
+  for (const sheet of sheets) {
+    for (const { date, value } of readings(sheet, 'screen_total_min')) {
+      if (!minutesByDate.has(date)) minutesByDate.set(date, []);
+      if (value !== null) minutesByDate.get(date).push(value);
+    }
+  }
+  const totalMinutes = [...minutesByDate].sort(([a], [b]) => a.localeCompare(b)).map(([date, values]) => ({
+    date, value: values.length ? values.reduce((sum, value) => sum + value, 0) : null,
+  }));
+  draw('total-minutes', 'bar', 'Minutes', [{ label: 'Class total screen time', data: totalMinutes }]);
   draw('mean', 'line', 'Steps', [{ label: 'Mean per participant', data: means }]);
 
-  const medians = dates.map(date => {
-    const values = [...stepsByDate.get(date)].sort((a, b) => a - b);
+  const medianDates = [...minutesByDate.keys()].sort();
+  const medians = medianDates.map(date => {
+    const values = [...minutesByDate.get(date)].sort((a, b) => a - b);
     if (values.length === 0) return { date, value: null };
 
     const middle = Math.floor(values.length / 2);
@@ -198,7 +211,23 @@ async function drawCharts() {
     if (values.length % 2 === 0) median = (values[middle - 1] + values[middle]) / 2;
     return { date, value: median };
   });
-  draw('median', 'line', 'Steps', [{ label: 'Median per participant', data: medians }]);
+  draw('median', 'line', 'Minutes', [{ label: 'Median screen time per participant', data: medians }]);
+
+  const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const weekdayTotals = Array.from({ length: 7 }, () => ({ sum: 0, count: 0 }));
+  for (const sheet of sheets) {
+    for (const point of readings(sheet, 'steps_count')) {
+      if (point.value === null) continue;
+      const dayIndex = new Date(`${point.date}T00:00:00Z`).getUTCDay();
+      weekdayTotals[dayIndex].sum += point.value;
+      weekdayTotals[dayIndex].count++;
+    }
+  }
+  const weekdayData = weekdayNames.slice(1).concat(weekdayNames[0]).map((day, index) => {
+    const stats = weekdayTotals[(index + 1) % 7];
+    return { date: day, value: stats.count ? stats.sum / stats.count : null };
+  });
+  draw('weekday', 'bar', 'Average steps', [{ label: 'Average steps', data: weekdayData }]);
 }
 
 drawCharts().catch(error => {

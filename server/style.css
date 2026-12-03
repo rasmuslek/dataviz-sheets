@@ -8,6 +8,15 @@ body {
   line-height: 1.6;
 }
 
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.chart-grid article { min-width: 0; }
+.chart-grid article h2 { min-height: 3.2rem; }
+.chart-grid canvas { height: 220px; margin-top: 0.4rem; }
+
 h1 { color: #a4d5b5; letter-spacing: -0.035em; }
 h2 {
   margin: 2.25rem 0 0.75rem;
@@ -31,6 +40,8 @@ canvas {
   display: block;
   box-sizing: border-box;
   width: 100%;
+  height: 260px !important;
+  max-height: 260px;
   margin: 0.75rem 0 1.5rem;
   padding: 1rem;
   border: 1px solid #2b3a31;
@@ -38,6 +49,8 @@ canvas {
   background: #1b1d1c;
   box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
 }
+
+.chart-grid canvas { height: 220px !important; max-height: 220px; }
 
 a { color: #8dcea3; }
 a:hover { color: #c1e8cd; }
@@ -57,4 +70,6 @@ select {
 @media (max-width: 600px) {
   body { margin-top: 1.25rem; padding-inline: 0.75rem; }
   canvas { padding: 0.5rem; }
+  .chart-grid { grid-template-columns: 1fr; gap: 0.25rem; }
+  .chart-grid article h2 { min-height: 0; }
 }

@@ -10,24 +10,23 @@
     <h1>Class activity</h1>
     <label for="person-select">Person</label>
     <select id="person-select" aria-label="Choose a person"></select>
-    <h2>Daily steps</h2>
-    <canvas id="steps" aria-label="Daily steps" role="img"></canvas>
-    <h2>Daily total screen time</h2>
-    <canvas id="minutes" aria-label="Daily total screen time in minutes" role="img"></canvas>
+    <section class="chart-grid">
+      <article><h2>Daily steps</h2><canvas id="steps" aria-label="Daily steps" role="img"></canvas></article>
+      <article><h2>Daily total screen time</h2><canvas id="minutes" aria-label="Daily total screen time in minutes" role="img"></canvas></article>
+    </section>
     <h2>Steps by participant</h2>
-    <p>Click a participant’s name in a chart legend to hide or show their line.</p>
     <canvas id="all-steps" aria-label="Daily steps by participant" role="img"></canvas>
     <p id="steps-summary" class="chart-summary" aria-live="polite"></p>
     <h2>Screen time by participant</h2>
     <canvas id="all-minutes" aria-label="Daily total screen time in minutes by participant" role="img"></canvas>
     <p id="minutes-summary" class="chart-summary" aria-live="polite"></p>
-    <h2>Total class steps per day</h2>
-    <canvas id="total" aria-label="Total class steps by date" role="img"></canvas>
-    <h2>Mean steps per participant per day</h2>
-    <p>The mean includes only participants who reported a numeric step count that day, including zero.</p>
-    <canvas id="mean" aria-label="Mean steps per participant by date" role="img"></canvas>
-    <h2>Median steps per participant per day</h2>
-    <canvas id="median" aria-label="Median steps per participant by date" role="img"></canvas>
+    <section class="chart-grid">
+      <article><h2>Total class steps per day</h2><canvas id="total" aria-label="Total class steps by date" role="img"></canvas></article>
+      <article><h2>Total class screen time per day</h2><canvas id="total-minutes" aria-label="Total class screen time by date" role="img"></canvas></article>
+      <article><h2>Mean steps per participant per day</h2><canvas id="mean" aria-label="Mean steps per participant by date" role="img"></canvas></article>
+      <article><h2>Median screen time per participant per day</h2><canvas id="median" aria-label="Median screen time per participant by date" role="img"></canvas></article>
+      <article><h2>Which weekdays are most active?</h2><canvas id="weekday" aria-label="Average steps grouped by weekday" role="img"></canvas></article>
+    </section>
     <p id="error" role="alert"></p>
     <p><a href="/api/data">View full JSON</a></p>
     <script type="module" src="./main.js"></script>
